@@ -1,0 +1,74 @@
+<div class="page-toolbar">
+  <span class="page-title">Tasks</span>
+  <span class="toolbar-spacer"></span>
+  <div class="toolbar-search">
+    <input type="text" placeholder="Search by task, assignee or status" [(ngModel)]="searchTerm" />
+    <button class="icon-button" *ngIf="searchTerm" aria-label="Clear search" (click)="searchTerm = ''">
+      <span class="material-icons">close</span>
+    </button>
+  </div>
+</div>
+
+<div class="tasks-card">
+  <table class="tasks-table">
+    <thead>
+      <tr>
+        <th>Task Name</th>
+        <th>Assigned To</th>
+        <th>Status</th>
+        <th>Due Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let task of filteredTasks">
+        <td>{{ task.taskName }}</td>
+        <td>{{ task.assignedTo }}</td>
+        <td>{{ task.status }}</td>
+        <td>{{ task.dueDate }}</td>
+        <td>
+          <button class="secondary-button" type="button" aria-label="Edit" (click)="editTask(task)">
+            <span class="material-icons">edit</span>
+          </button>
+          <button class="secondary-button" type="button" aria-label="Delete" (click)="deleteTask(task)">
+            <span class="material-icons">delete</span>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="empty-state" *ngIf="filteredTasks.length === 0">
+    No tasks match your search.
+  </div>
+</div>
+
+<section class="edit-card" *ngIf="selectedTask">
+  <h2>Edit Task</h2>
+  <form [formGroup]="taskForm" (ngSubmit)="saveTask()" class="edit-form">
+    <label>
+      Task Name
+      <input type="text" formControlName="taskName" />
+    </label>
+
+    <label>
+      Assigned To
+      <input type="text" formControlName="assignedTo" />
+    </label>
+
+    <label>
+      Status
+      <input type="text" formControlName="status" />
+    </label>
+
+    <label>
+      Due Date
+      <input type="text" formControlName="dueDate" />
+    </label>
+
+    <div class="form-actions">
+      <button class="primary-button" type="submit">Save</button>
+      <button class="secondary-button" type="button" (click)="cancelEdit()">Cancel</button>
+    </div>
+  </form>
+</section>

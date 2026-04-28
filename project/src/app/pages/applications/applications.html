@@ -1,0 +1,83 @@
+<div class="page-toolbar">
+  <span class="page-title">Applications</span>
+  <span class="toolbar-spacer"></span>
+  <div class="toolbar-search">
+    <input type="text" placeholder="Search by name, owner, lead" [(ngModel)]="searchTerm" />
+    <button class="icon-button" *ngIf="searchTerm" aria-label="Clear search" (click)="searchTerm = ''">
+      <span class="material-icons">close</span>
+    </button>
+  </div>
+</div>
+
+<div class="applications-grid">
+  <article *ngFor="let application of filteredApplications" class="application-card">
+    <div class="application-card-header">
+      <div class="application-avatar">A</div>
+      <div>
+        <h2>{{ application.applicationName }}</h2>
+        <p>{{ application.yearId }} · {{ application.subGroup }}</p>
+      </div>
+    </div>
+
+    <div class="application-card-content">
+      <div class="detail-row">
+        <span>Owner</span>
+        <strong>{{ application.owner }}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Lead</span>
+        <strong>{{ application.lead }}</strong>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button class="secondary-button" type="button" (click)="editApplication(application)">
+        <span class="material-icons">edit</span>
+        Edit
+      </button>
+      <button class="secondary-button" type="button" (click)="deleteApplication(application)">
+        <span class="material-icons">delete</span>
+        Delete
+      </button>
+    </div>
+  </article>
+</div>
+
+<div class="empty-state" *ngIf="filteredApplications.length === 0">
+  No applications match your search.
+</div>
+
+<section class="edit-card" *ngIf="selectedApplication">
+  <h2>Edit Application</h2>
+  <form [formGroup]="applicationForm" (ngSubmit)="saveApplication()" class="edit-form">
+    <label>
+      Application Name
+      <input type="text" formControlName="applicationName" />
+    </label>
+
+    <label>
+      Year ID
+      <input type="text" formControlName="yearId" />
+    </label>
+
+    <label>
+      Subgroup
+      <input type="text" formControlName="subGroup" />
+    </label>
+
+    <label>
+      Owner
+      <input type="text" formControlName="owner" />
+    </label>
+
+    <label>
+      Lead
+      <input type="text" formControlName="lead" />
+    </label>
+
+    <div class="form-actions">
+      <button class="primary-button" type="submit">Save</button>
+      <button class="secondary-button" type="button" (click)="cancelEdit()">Cancel</button>
+    </div>
+  </form>
+</section>

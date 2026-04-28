@@ -1,0 +1,68 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2 class="login-title">Create Application</h2>
+
+    <form [formGroup]="applicationForm" class="login-form" (ngSubmit)="submitApplication()">
+      <div class="form-group">
+        <label for="appName">Application Name</label>
+        <input
+          id="appName"
+          formControlName="applicationName"
+          type="text"
+          placeholder="Enter application name"
+        />
+        <div class="field-error" *ngIf="applicationForm.controls.applicationName.invalid && applicationForm.controls.applicationName.touched">
+          Application Name is required.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="yearId">Year ID</label>
+        <input
+          id="yearId"
+          formControlName="yearId"
+          type="text"
+          placeholder="Enter year ID"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="subGroup">Subgroup</label>
+        <input
+          id="subGroup"
+          formControlName="subGroup"
+          type="text"
+          placeholder="Enter subgroup"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="owner">Owner</label>
+        <input
+          id="owner"
+          formControlName="owner"
+          type="text"
+          placeholder="Enter owner"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="lead">Lead</label>
+        <input
+          id="lead"
+          formControlName="lead"
+          type="text"
+          placeholder="Enter lead"
+        />
+        <div class="field-error" *ngIf="applicationForm.controls.lead.invalid && applicationForm.controls.lead.touched">
+          Lead is required.
+        </div>
+      </div>
+
+      <button type="submit" class="login-button" [disabled]="applicationForm.invalid">
+        Create
+      </button>
+    </form>
+  </div>
+</div>
+ 
